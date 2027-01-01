@@ -6,50 +6,37 @@ const receipt = {
   taxRate: 0.06
 };
 
-const coffeeNameCell = document.getElementById("coffeeName");
-coffeeNameCell.textContent = receipt.items[0].name;
+function formatMoney(cents) {
+  return "$" + (cents / 100).toFixed(2);
+}
 
-const coffeeQuantityCell = document.getElementById("coffeeQuantity");
-coffeeQuantityCell.textContent = receipt.items[0].quantity;
+function renderReceipt(receipt) {
+  const tableBody = document.getElementById("receiptItems");
+  tableBody.replaceChildren();
+  let subtotalCents = 0;
 
-const coffeeUnitPriceCell = document.getElementById("coffeeUnitPrice");
-coffeeUnitPriceCell.textContent = "$" + receipt.items[0].unitPrice.toFixed(2);
+  for (const item of receipt.items) {
+    const unitCents = Math.round(item.unitPrice * 100);
+    const amountCents = unitCents * item.quantity;
+    subtotalCents += amountCents;
 
-const bagelNameCell = document.getElementById("bagelName");
-bagelNameCell.textContent = receipt.items[1].name;
+    const row = tableBody.insertRow();
+    row.insertCell().textContent = item.name;
+    row.insertCell().textContent = item.quantity;
+    row.insertCell().textContent = formatMoney(unitCents);
+    row.insertCell().textContent = formatMoney(amountCents);
+  }
 
-const bagelQuantityCell = document.getElementById("bagelQuantity");
-bagelQuantityCell.textContent = receipt.items[1].quantity;
+  // Round tax once, after adding up all the items.
+  const taxCents = Math.round(subtotalCents * receipt.taxRate);
+  document.getElementById("subtotalAmount").textContent = formatMoney(subtotalCents);
+  document.getElementById("taxAmount").textContent = formatMoney(taxCents);
+  document.getElementById("totalAmount").textContent = formatMoney(subtotalCents + taxCents);
+}
 
-const bagelUnitPriceCell = document.getElementById("bagelUnitPrice");
-bagelUnitPriceCell.textContent = "$" + receipt.items[1].unitPrice.toFixed(2);
+renderReceipt(receipt);
 
 const printButton = document.getElementById("printButton");
-
 printButton.addEventListener("click", function () {
   window.print();
 });
-const coffeeTotal = receipt.items[0].unitPrice * receipt.items[0].quantity;
-const coffeeAmountCell = document.getElementById("coffeeAmount");
-coffeeAmountCell.textContent = "$" + coffeeTotal.toFixed(2);
-
-const bagelTotal = receipt.items[1].unitPrice * receipt.items[1].quantity;
-const bagelAmountCell = document.getElementById("bagelAmount");
-bagelAmountCell.textContent = "$" + bagelTotal.toFixed(2);
-
-const subtotal = coffeeTotal + bagelTotal;
-const subtotalAmount = document.getElementById("subtotalAmount");
-subtotalAmount.textContent = "$" + subtotal.toFixed(2);
-
-console.log(subtotal);
-const taxAmount = subtotal * receipt.taxRate;
-const taxAmountElement = document.getElementById("taxAmount");
-taxAmountElement.textContent = "$" + taxAmount.toFixed(2);
-
-const total = subtotal + taxAmount;
-const totalAmountElement = document.getElementById("totalAmount");
-totalAmountElement.textContent = "$" + total.toFixed(2);
-
-console.log("Subtotal:", subtotal);
-console.log("Tax:", taxAmount);
-console.log("Total:", total);
