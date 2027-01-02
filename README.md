@@ -30,3 +30,7 @@ Day 5: Practiced using a Git branch and added store addresses and phone details 
 Day 6: Connected the receipt details and totals to JavaScript using one receipt object. Practiced updating HTML with the DOM so changing item names, quantities, or prices updates the receipt after refreshing. Tested the changes and pushed them to GitHub.
 
 Day 7: Used a loop to build the receipt rows and add up the subtotal. I can now add another item to the list in JavaScript without changing the HTML.
+
+Day 8: Added a form for entering a product, quantity and unit price. The totals update when I add an item. Printing skips the form. Refreshing brings back the sample receipt.
+
+Run the form and total checks with `node receipt.test.js`.

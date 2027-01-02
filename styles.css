@@ -98,3 +98,34 @@ th {
   color: #666;
   font-size: 14px;
 }
+#productForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+#productForm > :not(label), #productForm label:first-of-type {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+#productForm label { min-width: 0; font-weight: bold; }
+#productForm input {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px;
+  font: 1rem Arial, sans-serif;
+  border: 1px solid #888;
+  border-radius: 6px;
+}
+#feedback:empty { display: none; }
+#feedback, td { overflow-wrap: anywhere; }
+table { table-layout: fixed; }
+@media (max-width: 420px) {
+  .receipt-card { padding: 12px; }
+  th, td { padding: 5px 2px; }
+  th { overflow-wrap: anywhere; }
+}
+@media print {
+  #productForm { display: none; }
+}

@@ -11,6 +11,21 @@
     <main class="receipt-container">
       <h1>TapReceipt</h1>
 
+      <form id="productForm" class="receipt-card">
+        <h2>Add an item</h2>
+        <label>Product name
+          <input id="productName" required maxlength="60" placeholder="e.g. Tea" />
+        </label>
+        <label>Quantity
+          <input id="quantity" type="number" inputmode="numeric" required min="1" max="999" step="1" value="1" />
+        </label>
+        <label>Unit price ($)
+          <input id="price" inputmode="decimal" required placeholder="1.25" maxlength="9" />
+        </label>
+        <button class="print-button">Add to receipt</button>
+        <p id="feedback" role="status"></p>
+      </form>
+
       <section class="receipt-card">
         <h2>Digital Receipt</h2>
 
